@@ -54,4 +54,14 @@ app.use(
     userRouter
 )
 app.use("/auth",authRouter)
+
+app.use(
+  '/api/dashboard',
+  require('./routes/dashboardRoutes')
+);
+
+app.use(
+  '/api/transactions',
+  require('./routes/transactionRoutes')
+);
 export default app;
