@@ -6,6 +6,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import errorMiddleware from "./middlerwares/centralErrorMiddleware.js";
 import userRouter from "./routes/user.routes.js";
+import authRouter from "./routes/auth.routes.js";
 
 const MongoStore = connectMongo.create;
 console.log("log");
@@ -52,5 +53,5 @@ app.use(
     "/user",
     userRouter
 )
-
+app.use("/auth",authRouter)
 export default app;
